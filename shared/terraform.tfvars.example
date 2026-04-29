@@ -1,0 +1,15 @@
+# Example variable values for the shared/ root module.
+# Copy to terraform.tfvars and fill in real values for your AWS Organization.
+
+region = "us-east-1"
+
+# OU IDs - find these via:
+#   aws organizations list-organizational-units-for-parent --parent-id <root-id>
+parent_ou_id = "ou-xxxx-xxxxxxxx" # OU containing sandbox accounts (e.g., Sandboxes)
+frozen_ou_id = "ou-xxxx-xxxxxxxx" # OU for over-budget accounts (Deny-All SCP attached)
+
+# Sweep / freeze modes:
+#   dry-run = log intended actions without taking them (safe default)
+#   enforce = actually stop/move resources
+sweep_mode  = "dry-run"
+freeze_mode = "dry-run"

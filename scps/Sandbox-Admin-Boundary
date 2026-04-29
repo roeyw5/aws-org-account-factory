@@ -1,0 +1,132 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "DenyBillingAndOrgManagement",
+      "Effect": "Deny",
+      "Action": [
+        "organizations:*",
+        "billing:*",
+        "tax:*",
+        "invoicing:*",
+        "payments:*",
+        "purchase-orders:*",
+        "cur:*",
+        "consolidatedbilling:*",
+        "freetier:*",
+        "account:CloseAccount",
+        "account:PutContactInformation",
+        "account:PutAlternateContact",
+        "account:DeleteAlternateContact",
+        "account:DisableRegion",
+        "account:EnableRegion",
+        "account:PutAccountName",
+        "account:StartPrimaryEmailUpdate",
+        "account:AcceptPrimaryEmailUpdate",
+        "support:*",
+        "supportplans:*",
+        "billingconductor:*",
+        "bcm-data-exports:*",
+        "bcm-dashboards:*",
+        "bcm-recommended-actions:*",
+        "bcm-pricing-calculator:*",
+        "cost-optimization-hub:*"
+      ],
+      "Resource": "*",
+      "Condition": {
+        "ArnNotLike": {
+          "aws:PrincipalArn": "arn:aws:iam::*:role/OrganizationAccountAccessRole"
+        }
+      }
+    },
+    {
+      "Sid": "DenyCostExplorerWriteActions",
+      "Effect": "Deny",
+      "Action": [
+        "ce:CreateAnomalyMonitor",
+        "ce:CreateAnomalySubscription",
+        "ce:CreateCostCategoryDefinition",
+        "ce:CreateNotificationSubscription",
+        "ce:CreateReport",
+        "ce:DeleteAnomalyMonitor",
+        "ce:DeleteAnomalySubscription",
+        "ce:DeleteCostCategoryDefinition",
+        "ce:DeleteNotificationSubscription",
+        "ce:DeleteReport",
+        "ce:ProvideAnomalyFeedback",
+        "ce:StartCommitmentPurchaseAnalysis",
+        "ce:StartCostAllocationTagBackfill",
+        "ce:StartSavingsPlansPurchaseRecommendationGeneration",
+        "ce:TagResource",
+        "ce:UntagResource",
+        "ce:UpdateAnomalyMonitor",
+        "ce:UpdateAnomalySubscription",
+        "ce:UpdateConsoleActionSetEnforced",
+        "ce:UpdateCostAllocationTagsStatus",
+        "ce:UpdateCostCategoryDefinition",
+        "ce:UpdateNotificationSubscription",
+        "ce:UpdatePreferences",
+        "ce:UpdateReport"
+      ],
+      "Resource": "*",
+      "Condition": {
+        "ArnNotLike": {
+          "aws:PrincipalArn": "arn:aws:iam::*:role/OrganizationAccountAccessRole"
+        }
+      }
+    },
+    {
+      "Sid": "DenyAccountLevelIAMOperations",
+      "Effect": "Deny",
+      "Action": [
+        "iam:DeleteAccountPasswordPolicy",
+        "iam:DeleteAccountAlias",
+        "iam:CreateAccountAlias",
+        "iam:DeactivateMFADevice"
+      ],
+      "Resource": "*",
+      "Condition": {
+        "ArnNotLike": {
+          "aws:PrincipalArn": "arn:aws:iam::*:role/OrganizationAccountAccessRole"
+        }
+      }
+    },
+    {
+      "Sid": "ProtectOrganizationRole",
+      "Effect": "Deny",
+      "Action": [
+        "iam:DeleteRole",
+        "iam:DetachRolePolicy",
+        "iam:AttachRolePolicy",
+        "iam:UpdateRole",
+        "iam:PutRolePolicy",
+        "iam:DeleteRolePolicy"
+      ],
+      "Resource": [
+        "arn:aws:iam::*:role/OrganizationAccountAccessRole"
+      ]
+    },
+    {
+      "Sid": "PreventPrivilegedPolicyAttachment",
+      "Effect": "Deny",
+      "Action": [
+        "iam:AttachUserPolicy",
+        "iam:AttachRolePolicy",
+        "iam:AttachGroupPolicy",
+        "iam:PutUserPolicy",
+        "iam:PutRolePolicy",
+        "iam:PutGroupPolicy"
+      ],
+      "Resource": "*",
+      "Condition": {
+        "ArnEquals": {
+          "iam:PolicyARN": [
+            "arn:aws:iam::aws:policy/AdministratorAccess",
+            "arn:aws:iam::aws:policy/IAMFullAccess",
+            "arn:aws:iam::aws:policy/PowerUserAccess"
+          ]
+        }
+      }
+    }
+  ]
+}

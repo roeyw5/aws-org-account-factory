@@ -1,0 +1,44 @@
+# Terraform state and lock files
+*.tfstate
+*.tfstate.*
+*.tfstate.backup
+*.tfstate.d/
+.terraform/
+.terraform.lock.hcl
+tfplan*
+*.tfplan
+
+# Environment files
+.env
+.env.*
+!.env.example
+
+# Generated student credentials (regenerated on apply)
+credentials/
+*credentials*
+
+# Lambda build artifacts
+*.zip
+__pycache__/
+*.pyc
+*.pyo
+
+# Python tooling (in case future tests are added)
+venv/
+.venv/
+.pytest_cache/
+.coverage
+.mypy_cache/
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
+
+# Real team tfvars — keep example-team.tfvars committed, ignore the rest
+main/teams/*.tfvars
+!main/teams/example-team.tfvars
+
+# Terraform tfvars at root (shared/ uses one)
+shared/terraform.tfvars
+!shared/terraform.tfvars.example

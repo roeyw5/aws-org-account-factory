@@ -1,0 +1,189 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "DenyNonCompliantEC2InstanceTypes",
+      "Effect": "Deny",
+      "Action": "ec2:RunInstances",
+      "Resource": "arn:aws:ec2:*:*:instance/*",
+      "Condition": {
+        "StringNotEquals": {
+          "ec2:InstanceType": [
+            "t2.micro",
+            "t3.micro",
+            "t3a.micro",
+            "t3a.small",
+            "t3a.medium",
+            "t3a.large"
+          ]
+        }
+      }
+    },
+    {
+      "Sid": "DenyNonMySQLRDS",
+      "Effect": "Deny",
+      "Action": [
+        "rds:CreateDBInstance",
+        "rds:ModifyDBInstance",
+        "rds:CreateDBCluster"
+      ],
+      "Resource": "*",
+      "Condition": {
+        "StringNotEquals": {
+          "rds:DatabaseEngine": "mysql"
+        }
+      }
+    },
+    {
+      "Sid": "DenyNonApprovedRDSInstanceClass",
+      "Effect": "Deny",
+      "Action": [
+        "rds:CreateDBInstance",
+        "rds:ModifyDBInstance",
+        "rds:CreateDBCluster"
+      ],
+      "Resource": "*",
+      "Condition": {
+        "StringNotEquals": {
+          "rds:DatabaseClass": [
+            "db.t4g.micro",
+            "db.t3.micro",
+            "db.t3.small"
+          ]
+        }
+      }
+    },
+    {
+      "Sid": "DenyLargeAutoScalingGroups",
+      "Effect": "Deny",
+      "Action": [
+        "autoscaling:CreateAutoScalingGroup",
+        "autoscaling:UpdateAutoScalingGroup"
+      ],
+      "Resource": "*",
+      "Condition": {
+        "NumericGreaterThanEquals": {
+          "autoscaling:MinSize": 4,
+          "autoscaling:MaxSize": 4
+        }
+      }
+    },
+    {
+      "Sid": "DenyVPCFlowLogs",
+      "Effect": "Deny",
+      "Action": [
+        "ec2:CreateFlowLogs",
+        "ec2:DeleteFlowLogs"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "DenyLightsail",
+      "Effect": "Deny",
+      "Action": "lightsail:*",
+      "Resource": "*"
+    },
+    {
+      "Sid": "DenyReservedInstancesAndSavingsPlans",
+      "Effect": "Deny",
+      "Action": [
+        "ec2:PurchaseReservedInstancesOffering",
+        "ec2:AcceptReservedInstancesExchangeQuote",
+        "rds:PurchaseReservedDBInstancesOffering",
+        "elasticache:PurchaseReservedCacheNodesOffering",
+        "es:PurchaseReservedInstanceOffering",
+        "redshift:PurchaseReservedNodeOffering",
+        "dynamodb:PurchaseReservedCapacityOfferings",
+        "savingsplans:CreateSavingsPlan"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "DenyExpensiveMLAndAIServices",
+      "Effect": "Deny",
+      "Action": [
+        "sagemaker:*",
+        "comprehend:*",
+        "rekognition:*",
+        "textract:*",
+        "transcribe:*",
+        "polly:*",
+        "lex:*",
+        "kendra:*"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "DenyBedrockExpensiveOps",
+      "Effect": "Deny",
+      "Action": [
+        "bedrock:CreateModelCustomizationJob",
+        "bedrock:CreateProvisionedModelThroughput",
+        "bedrock:UpdateProvisionedModelThroughput",
+        "bedrock:CreateModelImportJob",
+        "bedrock:CreateEvaluationJob",
+        "bedrock:CreateGuardrail",
+        "bedrock:CreateModelInvocationJob",
+        "bedrock:CreateMarketplaceModelEndpoint"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "DenyBedrockNonApprovedModels",
+      "Effect": "Deny",
+      "Action": [
+        "bedrock:InvokeModel",
+        "bedrock:InvokeModelWithResponseStream"
+      ],
+      "NotResource": [
+        "arn:aws:bedrock:*::foundation-model/amazon.nova-lite*",
+        "arn:aws:bedrock:*::foundation-model/amazon.nova-2-lite*",
+        "arn:aws:bedrock:*::foundation-model/amazon.titan-embed-text*",
+        "arn:aws:bedrock:*:*:inference-profile/*amazon.nova-lite*",
+        "arn:aws:bedrock:*:*:inference-profile/*amazon.nova-2-lite*"
+      ]
+    },
+    {
+      "Sid": "DenyExpensiveDataServices",
+      "Effect": "Deny",
+      "Action": [
+        "redshift:*",
+        "elasticmapreduce:*",
+        "quicksight:*",
+        "neptune:*",
+        "docdb:*",
+        "timestream:*",
+        "qldb:*"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "DenyExpensiveNetworkingAndInfra",
+      "Effect": "Deny",
+      "Action": [
+        "globalaccelerator:*",
+        "directconnect:*",
+        "outposts:*",
+        "groundstation:*",
+        "robomaker:*",
+        "gamelift:*"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "DenyMarketplaceSubscriptions",
+      "Effect": "Deny",
+      "Action": [
+        "aws-marketplace:Subscribe",
+        "aws-marketplace:AcceptAgreementApprovalRequest"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "DenyShieldAdvanced",
+      "Effect": "Deny",
+      "Action": "shield:CreateSubscription",
+      "Resource": "*"
+    }
+  ]
+}
