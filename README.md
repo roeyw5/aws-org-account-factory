@@ -1,8 +1,10 @@
-# AWS Organizations sandbox-environment automation
+# AWS Organizations Account Factory with Cost Guardrails
 
 Terraform + Lambda system for running cost-controlled, policy-bounded AWS environments at scale — designed for fleets of ephemeral sandbox accounts where each member of a team gets their own account with full hands-on permissions.
 
 Daily budgets, Service Control Policies, a nightly resource sweep, and a budget-breach freeze keep cost contained and the blast radius small. This is a sanitized extract of a production system that has run multiple teams across hundreds of accounts.
+
+![aws-org-account-factory architecture](docs/provisioning-and-alerts.png)
 
 > **Read the design first:** [ARCHITECTURE.md](ARCHITECTURE.md) explains the system in depth, with diagrams of the alert flow, sweep flow, and freeze flow, plus the trade-offs that shaped the current shape.
 
